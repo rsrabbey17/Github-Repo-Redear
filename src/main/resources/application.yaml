@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: github-repo-reader
+
+  datasource:
+    url: jdbc:h2:file:./data/githubrepo;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+# GitHub Configuration
+github:
+  token: ${GITHUB_TOKEN:}
+  repository:
+    owner: abusaeed2433
+    name: JavaInREADME
+  api:
+    base-url: https://api.github.com
+
+# Scheduler Configuration
+scheduling:
+  enabled: true
+  cron: 0 0 0 * * *
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    com.example.github_repo_reader: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: ERROR
